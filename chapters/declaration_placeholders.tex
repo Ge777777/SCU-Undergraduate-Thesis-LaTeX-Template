@@ -1,0 +1,9 @@
+% 这些声明类页面后续可由外部 PDF 拼接到论文末尾，
+% 这里保留目录项，提醒使用者在最终提交前补齐。
+\newcommand{\thesisdeclarationtocentry}[1]{%
+  \addtocontents{toc}{\protect\contentsline{chapter}{#1}{}{}}%
+}
+
+\thesisdeclarationtocentry{声\protect\quad\protect\quad 明}
+\thesisdeclarationtocentry{学位论文使用授权书}
+\thesisdeclarationtocentry{四川大学本科毕业论文 AI 工具使用声明}

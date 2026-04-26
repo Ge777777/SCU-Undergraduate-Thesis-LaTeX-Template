@@ -1,0 +1,43 @@
+\chapter{格式示例}
+
+\section{正文层级示例}
+
+这是一个用于说明模板格式的示例段落。后续使用者只需替换正文内容，无需重新调整页边距、标题字号、摘要样式和目录层级。
+
+\subsection{图表示例}
+
+\begin{figure}[H]
+  \centering
+  \figureplaceholder{5cm}{在此替换为实际论文图件，建议将文件放入 figures/ 目录并更新说明文字。}
+  \caption{模板图示例}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{模板表示例}
+  {\thesistablefont
+  \begin{tabular}{cc}
+    \toprule
+    项目 & 说明 \\
+    \midrule
+    示例一 & 可直接替换 \\
+    示例二 & 保持格式不变 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+本段给出引文示例\cite{lamport1994latex}。
+
+\section{公式与列表示例}
+
+下面给出一个简单公式和列表，方便在模板编译后检查正文、公式和列表的视觉关系：
+
+\begin{equation}
+  S=\sum_{i=1}^{n} x_i
+\end{equation}
+
+\begin{itemize}
+  \item 保留章节、节和三级标题的层级关系；
+  \item 将示例文字、图表和参考文献替换为真实论文内容；
+  \item 尽量不要在正文中手工插入额外负间距来“挤版面”。
+\end{itemize}

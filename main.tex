@@ -1,0 +1,215 @@
+% !TeX program = xelatex
+\ifdefined\XeTeXrevision
+\else
+  \errhelp{Use `bash scripts/build.sh rebuild` or `latexmk -xelatex -bibtex -interaction=nonstopmode -halt-on-error main.tex`.}
+  \errmessage{This thesis template must be compiled with XeLaTeX; pdfLaTeX is incompatible with ctexbook + Fandol on this platform}
+\fi
+
+\documentclass[12pt,UTF8,openany,oneside]{ctexbook}
+
+\newif\ifthesiswindowscjkfonts
+\newcommand{\thesisyaheifont}{\heiti}
+\IfFontExistsTF{simsun.ttc}{%
+  \IfFontExistsTF{simhei.ttf}{%
+    \IfFontExistsTF{simkai.ttf}{%
+      \IfFontExistsTF{simfang.ttf}{%
+        \thesiswindowscjkfontstrue
+      }{}%
+    }{}%
+  }{}%
+}{}%
+
+\ifthesiswindowscjkfonts
+  \setCJKmainfont{simsun.ttc}[BoldFont=simhei.ttf,ItalicFont=simkai.ttf]
+  \setCJKmonofont{simfang.ttf}
+  \setCJKfamilyfont{zhsong}{simsun.ttc}
+  \setCJKfamilyfont{zhhei}{simhei.ttf}[BoldFont=simhei.ttf]
+  \setCJKfamilyfont{zhkai}{simkai.ttf}
+  \setCJKfamilyfont{zhfs}{simfang.ttf}
+\fi
+\IfFontExistsTF{msyh.ttc}{%
+  \setCJKsansfont{msyh.ttc}[BoldFont=msyhbd.ttc]
+  \setCJKfamilyfont{zhyahei}{msyh.ttc}[BoldFont=msyhbd.ttc]
+  \renewcommand{\thesisyaheifont}{\CJKfamily{zhyahei}}
+}{}%
+\IfFontExistsTF{times.ttf}{\setmainfont{times.ttf}[BoldFont=timesbd.ttf,ItalicFont=timesi.ttf,BoldItalicFont=timesbi.ttf]}{}%
+\IfFontExistsTF{arial.ttf}{\setsansfont{arial.ttf}[BoldFont=arialbd.ttf,ItalicFont=ariali.ttf,BoldItalicFont=arialbi.ttf]}{}%
+\IfFontExistsTF{cour.ttf}{\setmonofont{cour.ttf}[BoldFont=courbd.ttf,ItalicFont=couri.ttf,BoldItalicFont=courbi.ttf]}{}%
+
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.0cm,bindingoffset=0cm,head=14bp,headsep=7mm,foot=10.5mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage[super,numbers,sort&compress]{natbib}
+\IfFileExists{tocloft.sty}{%
+  \usepackage{tocloft}
+}{%
+  \usepackage{thesis-tocloft-shim}
+}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{etoolbox}
+\usepackage{url}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue,
+  breaklinks=true,
+  pdftitle={论文题目示例}
+}
+\pdfstringdefDisableCommands{\def\quad{ }}
+
+\newcommand{\thesistitle}{论文题目示例}
+\newcommand{\thesismajor}{专业名称示例}
+\newcommand{\thesisstudent}{学生姓名示例}
+\newcommand{\thesisadvisor}{指导教师示例}
+\newcommand{\thesisentitle}{Example Undergraduate Thesis Title}
+\newcommand{\thesismajoren}{Example Major}
+\newcommand{\thesisenname}{Student Name}
+\newcommand{\thesisenadvisor}{Supervisor Name}
+\newcommand{\thesisheaderleft}{四川大学本科毕业论文（设计）}
+\newcommand{\thesisheaderright}{\thesistitle}
+\newcommand{\thesisheaderfont}{\songti\thesisfixedleadingfont{10.5bp}{14bp}}
+\newcommand{\thesisabstractindent}{2em}
+\newcommand{\thesisabstracthang}{1em}
+\newcommand{\thesisabstractrightindent}{1em}
+\newcommand{\thesisfixedleadingfont}[2]{%
+  \fontsize{#1}{#2}\selectfont%
+  \baselineskip=#2\relax}
+\newcommand{\thesistitlefont}{\heiti\thesisfixedleadingfont{18bp}{20bp}}
+\newcommand{\thesismetafont}{\kaishu\thesisfixedleadingfont{14bp}{20bp}}
+\newcommand{\thesisabstractlabelfont}{\bfseries\heiti\thesisfixedleadingfont{10.5bp}{20bp}}
+\newcommand{\thesisenabstractlabelfont}{\bfseries\rmfamily\thesisfixedleadingfont{10.5bp}{20bp}}
+\newcommand{\thesiszhabstractfont}{\kaishu\thesisfixedleadingfont{10.5bp}{20bp}}
+\newcommand{\thesisenabstractfont}{\rmfamily\thesisfixedleadingfont{10.5bp}{20bp}}
+\newcommand{\thesiszhabstractlabel}{{\thesisabstractlabelfont\textbf{[摘要]}}}
+\newcommand{\thesiszhkeywordslabel}{{\thesisabstractlabelfont\textbf{[关键词]}}}
+\newcommand{\thesisenabstractlabel}{{\thesisenabstractlabelfont\textbf{[Abstract]}}}
+\newcommand{\thesisenkeywordslabel}{{\thesisenabstractlabelfont\textbf{[Key Words]}}}
+\newcommand{\thesiszhkeywords}[1]{%
+  {\thesiszhabstractfont
+  \parindent=0pt
+  \hangindent=\thesisabstractindent
+  \hangafter=1
+  \rightskip=\thesisabstractrightindent
+  \hspace*{\thesisabstractindent}\thesiszhkeywordslabel\hspace{\thesisabstracthang}#1\par}}
+\newcommand{\thesisenkeywords}[1]{%
+  {\thesisenabstractfont
+  \parindent=0pt
+  \rightskip=\thesisabstractrightindent
+  \hspace*{\thesisabstractindent}\thesisenkeywordslabel\hspace{\thesisabstracthang}#1\par}}
+\newcommand{\thesisbodyfont}{\songti\thesisfixedleadingfont{12bp}{20bp}}
+\newcommand{\thesistablefont}{\songti\thesisfixedleadingfont{10.5bp}{20bp}}
+\newcommand{\thesischapterfont}{\heiti\thesisfixedleadingfont{15bp}{20bp}}
+\newcommand{\thesissectionfont}{\heiti\thesisfixedleadingfont{14bp}{20bp}}
+\newcommand{\thesissubsectionfont}{\kaishu\thesisfixedleadingfont{12bp}{20bp}}
+\newcommand{\thesistocchapterfont}{\heiti\thesisfixedleadingfont{15bp}{20bp}}
+\newcommand{\thesistocsectionfont}{\songti\thesisfixedleadingfont{14bp}{20bp}}
+\newcommand{\thesistocsubsectionfont}{\kaishu\thesisfixedleadingfont{12bp}{20bp}}
+\newcommand{\thesissetmainpagestyle}{%
+  \fancyhf{}%
+  \fancyhead[L]{\thesisheaderfont \thesisheaderleft}%
+  \fancyhead[R]{\thesisheaderfont \thesisheaderright}%
+  \fancyfoot[C]{\thesisheaderfont \thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\footrulewidth}{0pt}}
+\newcommand{\thesiscaptiontextfont}{\songti\thesisfixedleadingfont{10.5bp}{20bp}}
+\DeclareCaptionFont{thesiscaptionfont}{\thesiscaptiontextfont}
+
+\captionsetup{font=thesiscaptionfont,labelfont=bf,skip=6pt}
+\AtBeginDocument{\thesisbodyfont}
+\renewcommand{\contentsname}{目\quad录}
+\renewcommand{\bibname}{参考文献}
+\setcounter{tocdepth}{2}
+
+\renewcommand{\cftchapfont}{\thesistocchapterfont}
+\renewcommand{\cftsecfont}{\thesistocsectionfont}
+\renewcommand{\cftsubsecfont}{\thesistocsubsectionfont}
+\renewcommand{\cftchappagefont}{\cftchapfont}
+\renewcommand{\cftsecpagefont}{\cftsecfont}
+\renewcommand{\cftsubsecpagefont}{\cftsubsecfont}
+
+\pretocmd{\tableofcontents}{%
+  \renewcommand{\contentsname}{目\texorpdfstring{\quad}{ }录}%
+}{}{}
+
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{14pt plus 2pt minus 4pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+
+\pagestyle{fancy}
+\thesissetmainpagestyle
+\fancypagestyle{plain}{
+  \thesissetmainpagestyle
+}
+
+\ctexset{
+  chapter = {
+    format = \centering\thesischapterfont,
+    name = {第,章},
+    number = \arabic{chapter},
+    aftername = \quad,
+    beforeskip = 20bp,
+    afterskip = 20bp
+  },
+  section = {
+    format = \centering\thesissectionfont,
+    beforeskip = 20bp,
+    afterskip = 20bp
+  },
+  subsection = {
+    format = \thesissubsectionfont,
+    beforeskip = 0pt,
+    afterskip = 0pt
+  }
+}
+
+\newcommand{\figureplaceholder}[2]{
+  \fbox{
+    \parbox[c][#1][c]{0.86\textwidth}{
+      \centering
+      \textbf{图片占位说明}\\[0.6em]
+      \small #2
+    }
+  }
+}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\frontmatter
+\hypersetup{pageanchor=true}
+\input{chapters/abstract_zh}
+\clearpage
+\input{chapters/abstract_en}
+\clearpage
+\tableofcontents
+\clearpage
+
+\mainmatter
+\input{chapters/01-introduction}
+\input{chapters/02-format-demo}
+\input{chapters/acknowledgements}
+
+\appendix
+\input{chapters/appendix}
+\input{chapters/declaration_placeholders}
+
+\clearpage
+\begingroup
+\small
+\sloppy
+\bibliographystyle{gbt7714-numerical}
+\bibliography{refs}
+\endgroup
+
+\end{document}

@@ -1,0 +1,106 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{thesis-tocloft-shim}[2026/04/16 local fallback for tocloft]
+
+\makeatletter
+\providecommand{\cftchapfont}{}
+\providecommand{\cftsecfont}{}
+\providecommand{\cftsubsecfont}{}
+\providecommand{\cftchappagefont}{}
+\providecommand{\cftsecpagefont}{}
+\providecommand{\cftsubsecpagefont}{}
+\providecommand{\cftchapafterpnum}{}
+\providecommand{\cftsecafterpnum}{}
+\providecommand{\cftsubsecafterpnum}{}
+
+\newlength{\cftbeforechapskip}
+\setlength{\cftbeforechapskip}{1.0em \@plus\p@}
+\newlength{\cftchapindent}
+\setlength{\cftchapindent}{0em}
+\newlength{\cftchapnumwidth}
+\setlength{\cftchapnumwidth}{1.5em}
+\newcommand{\cftchapfillnum}[1]{%
+  \dotfill
+  \makebox[\@pnumwidth][r]{\cftchappagefont #1}\cftchapafterpnum\par
+}
+
+\newlength{\cftbeforesecskip}
+\setlength{\cftbeforesecskip}{\z@ \@plus.2\p@}
+\newlength{\cftsecindent}
+\setlength{\cftsecindent}{1.5em}
+\newlength{\cftsecnumwidth}
+\setlength{\cftsecnumwidth}{2.3em}
+\newcommand{\cftsecfillnum}[1]{%
+  \dotfill
+  \makebox[\@pnumwidth][r]{\cftsecpagefont #1}\cftsecafterpnum\par
+}
+
+\newlength{\cftbeforesubsecskip}
+\setlength{\cftbeforesubsecskip}{\z@ \@plus.2\p@}
+\newlength{\cftsubsecindent}
+\setlength{\cftsubsecindent}{3.8em}
+\newlength{\cftsubsecnumwidth}
+\setlength{\cftsubsecnumwidth}{3.2em}
+\newcommand{\cftsubsecfillnum}[1]{%
+  \dotfill
+  \makebox[\@pnumwidth][r]{\cftsubsecpagefont #1}\cftsubsecafterpnum\par
+}
+
+\renewcommand*{\l@chapter}[2]{%
+  \ifnum \c@tocdepth >\m@ne
+    \addpenalty{-\@highpenalty}%
+    \vskip \cftbeforechapskip
+    {%
+      \leftskip \cftchapindent\relax
+      \rightskip \@tocrmarg
+      \parfillskip -\rightskip
+      \parindent \cftchapindent\relax\@afterindenttrue
+      \interlinepenalty\@M
+      \leavevmode
+      \@tempdima \cftchapnumwidth\relax
+      \advance\leftskip \@tempdima \null\nobreak\hskip -\leftskip
+      {\cftchapfont #1}\nobreak
+      \cftchapfillnum{#2}%
+    }%
+  \fi
+}
+
+\renewcommand*{\l@section}[2]{%
+  \ifnum \c@tocdepth >\z@
+    \vskip \cftbeforesecskip
+    {%
+      \leftskip \cftsecindent\relax
+      \rightskip \@tocrmarg
+      \parfillskip -\rightskip
+      \parindent \cftsecindent\relax\@afterindenttrue
+      \interlinepenalty\@M
+      \leavevmode
+      \@tempdima \cftsecnumwidth\relax
+      \advance\leftskip \@tempdima \null\nobreak\hskip -\leftskip
+      {\cftsecfont #1}\nobreak
+      \cftsecfillnum{#2}%
+    }%
+  \fi
+}
+
+\renewcommand*{\l@subsection}[2]{%
+  \ifnum \c@tocdepth >\@ne
+    \vskip \cftbeforesubsecskip
+    {%
+      \leftskip \cftsubsecindent\relax
+      \rightskip \@tocrmarg
+      \parfillskip -\rightskip
+      \parindent \cftsubsecindent\relax\@afterindenttrue
+      \interlinepenalty\@M
+      \leavevmode
+      \@tempdima \cftsubsecnumwidth\relax
+      \advance\leftskip \@tempdima \null\nobreak\hskip -\leftskip
+      {\cftsubsecfont #1}\nobreak
+      \cftsubsecfillnum{#2}%
+    }%
+  \fi
+}
+
+\PackageInfo{thesis-tocloft-shim}{Applying local TOC font hooks}
+\makeatother
+
+\endinput
