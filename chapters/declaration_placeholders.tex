@@ -1,9 +1,42 @@
-% 这些声明类页面后续可由外部 PDF 拼接到论文末尾，
-% 这里保留目录项，提醒使用者在最终提交前补齐。
-\newcommand{\thesisdeclarationtocentry}[1]{%
-  \addtocontents{toc}{\protect\contentsline{chapter}{#1}{}{}}%
+%==============================================================================
+% 声明、授权书与 AI 工具使用声明占位页
+% 正式提交前请以学校或学院当年模板为准，并补齐签名或拼接签字版 PDF。
+%==============================================================================
+\newcommand{\thesisdeclarationpage}[2]{%
+  \cleardoublepage
+  \phantomsection
+  \addcontentsline{toc}{chapter}{#1}%
+  \thispagestyle{plain}%
+  \begin{center}
+    {\thesischapterfont #2\par}
+  \end{center}
+  \vspace{1.5\baselineskip}
 }
 
-\thesisdeclarationtocentry{声\protect\quad\protect\quad 明}
-\thesisdeclarationtocentry{学位论文使用授权书}
-\thesisdeclarationtocentry{四川大学本科毕业论文 AI 工具使用声明}
+\newcommand{\thesisemptysignature}{\underline{\makebox[8em]{}}}
+\newcommand{\thesisdeclarationsignatures}[2]{%
+  \vspace{2\baselineskip}
+  \noindent\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll@{}}
+    #1：\thesisemptysignature & #2：\thesisemptysignature \\
+    \multicolumn{2}{c}{年\hspace{2em}月\hspace{2em}日}
+  \end{tabular*}\par
+}
+
+\thesisdeclarationpage{声\protect\quad\protect\quad 明}{声\qquad 明}
+
+\setlength{\parindent}{2em}
+\noindent 本人声明所呈交的学位论文是本人在导师指导下进行的研究工作及取得的研究成果。正式成稿时，请将本页替换为学校或学院提供的声明文本，并补齐签名信息。
+
+\thesisdeclarationsignatures{作者签名}{导师签名}
+
+\thesisdeclarationpage{学位论文使用授权书}{学位论文使用授权书}
+
+\noindent 本页用于放置学校或学院要求的学位论文使用授权书。正式提交前，请替换为当年模板中的完整授权文本，并按要求补齐签名、日期或签字版扫描页。
+
+\thesisdeclarationsignatures{作者签名}{导师签名}
+
+\thesisdeclarationpage{四川大学本科毕业论文 AI 工具使用声明}{四川大学本科毕业论文 AI 工具使用声明}
+
+\noindent 本页用于放置 AI 工具使用声明。若学院要求提交该声明，请按当年模板列明使用的 AI 工具、使用目的、使用章节、内容占比和后续人工处理方式。
+
+\thesisdeclarationsignatures{学生签名}{指导老师签名}

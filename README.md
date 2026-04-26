@@ -8,13 +8,15 @@
 
 ## 优先替换
 
-- `main.tex` 中的题目、专业、学生、导师等元信息
+- `main.tex` 中的题目、学院、专业、学生、学号、年级、导师和日期等元信息
+- `chapters/cover.tex`
 - `chapters/abstract_zh.tex`
 - `chapters/abstract_en.tex`
 - `chapters/01-introduction.tex`
 - `chapters/02-format-demo.tex`
 - `chapters/acknowledgements.tex`
 - `chapters/appendix.tex`
+- `chapters/declaration_placeholders.tex`，如终稿需要直接在 LaTeX 中生成声明页
 - `refs.bib`
 
 图片建议放在 `figures/` 目录中，并在章节文件中用 `\includegraphics` 引用。
@@ -60,3 +62,7 @@ dist/scu-undergraduate-thesis-latex-template.zip
 ## 许可证
 
 本项目使用 MIT License。学校名称和格式要求归其各自权利方所有，本仓库仅提供 LaTeX 排版模板参考。
+
+## 声明页
+
+模板随附 `chapters/declaration_placeholders.tex`，其中包含声明、学位论文使用授权书和 AI 工具使用声明的占位页。当前 `main.tex` 默认不编入这些页面；终稿如需在 LaTeX 中生成声明页，可取消 `main.tex` 末尾对应 `\input{chapters/declaration_placeholders}` 的注释。若学院要求签字版扫描页，建议最终拼接正式 PDF。

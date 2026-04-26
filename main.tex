@@ -54,7 +54,24 @@
 \usepackage{float}
 \usepackage{etoolbox}
 \usepackage{url}
+\urlstyle{same}
+\usepackage{CJKfntef}
 \usepackage{hyperref}
+
+\newcommand{\thesistitle}{论文题目示例}
+\newcommand{\thesiscollege}{学院名称示例}
+\newcommand{\thesismajor}{专业名称示例}
+\newcommand{\thesisstudent}{学生姓名示例}
+\newcommand{\thesisstudentid}{学号示例}
+\newcommand{\thesisgrade}{年级示例}
+\newcommand{\thesisadvisor}{指导教师示例}
+\newcommand{\thesisdatezh}{二〇二六年四月}
+\newcommand{\thesisentitle}{Example Undergraduate Thesis Title}
+\newcommand{\thesismajoren}{Example Major}
+\newcommand{\thesisenname}{Student Name}
+\newcommand{\thesisenadvisor}{Supervisor Name}
+\newcommand{\thesisheaderleft}{四川大学本科毕业论文}
+\newcommand{\thesisheaderright}{\thesistitle}
 
 \hypersetup{
   colorlinks=true,
@@ -62,27 +79,17 @@
   citecolor=black,
   urlcolor=blue,
   breaklinks=true,
-  pdftitle={论文题目示例}
+  pdftitle={\thesistitle}
 }
 \pdfstringdefDisableCommands{\def\quad{ }}
 
-\newcommand{\thesistitle}{论文题目示例}
-\newcommand{\thesismajor}{专业名称示例}
-\newcommand{\thesisstudent}{学生姓名示例}
-\newcommand{\thesisadvisor}{指导教师示例}
-\newcommand{\thesisentitle}{Example Undergraduate Thesis Title}
-\newcommand{\thesismajoren}{Example Major}
-\newcommand{\thesisenname}{Student Name}
-\newcommand{\thesisenadvisor}{Supervisor Name}
-\newcommand{\thesisheaderleft}{四川大学本科毕业论文（设计）}
-\newcommand{\thesisheaderright}{\thesistitle}
 \newcommand{\thesisheaderfont}{\songti\thesisfixedleadingfont{10.5bp}{14bp}}
 \newcommand{\thesisabstractindent}{2em}
 \newcommand{\thesisabstracthang}{1em}
 \newcommand{\thesisabstractrightindent}{1em}
 \newcommand{\thesisfixedleadingfont}[2]{%
   \fontsize{#1}{#2}\selectfont%
-  \baselineskip=#2\relax}
+  \baselineskip=#2\relax}%
 \newcommand{\thesistitlefont}{\heiti\thesisfixedleadingfont{18bp}{20bp}}
 \newcommand{\thesismetafont}{\kaishu\thesisfixedleadingfont{14bp}{20bp}}
 \newcommand{\thesisabstractlabelfont}{\bfseries\heiti\thesisfixedleadingfont{10.5bp}{20bp}}
@@ -99,17 +106,20 @@
   \hangindent=\thesisabstractindent
   \hangafter=1
   \rightskip=\thesisabstractrightindent
-  \hspace*{\thesisabstractindent}\thesiszhkeywordslabel\hspace{\thesisabstracthang}#1\par}}
+  \hspace*{\thesisabstractindent}\thesiszhkeywordslabel\hspace{\thesisabstracthang}#1\par}%
+}
 \newcommand{\thesisenkeywords}[1]{%
   {\thesisenabstractfont
   \parindent=0pt
   \rightskip=\thesisabstractrightindent
-  \hspace*{\thesisabstractindent}\thesisenkeywordslabel\hspace{\thesisabstracthang}#1\par}}
+  \hspace*{\thesisabstractindent}\thesisenkeywordslabel\hspace{\thesisabstracthang}#1\par}%
+}
 \newcommand{\thesisbodyfont}{\songti\thesisfixedleadingfont{12bp}{20bp}}
 \newcommand{\thesistablefont}{\songti\thesisfixedleadingfont{10.5bp}{20bp}}
 \newcommand{\thesischapterfont}{\heiti\thesisfixedleadingfont{15bp}{20bp}}
 \newcommand{\thesissectionfont}{\heiti\thesisfixedleadingfont{14bp}{20bp}}
 \newcommand{\thesissubsectionfont}{\kaishu\thesisfixedleadingfont{12bp}{20bp}}
+\DeclareRobustCommand{\thesistoctitlefont}{\heiti\thesisfixedleadingfont{15bp}{20bp}}
 \newcommand{\thesistocchapterfont}{\heiti\thesisfixedleadingfont{15bp}{20bp}}
 \newcommand{\thesistocsectionfont}{\songti\thesisfixedleadingfont{14bp}{20bp}}
 \newcommand{\thesistocsubsectionfont}{\kaishu\thesisfixedleadingfont{12bp}{20bp}}
@@ -119,7 +129,8 @@
   \fancyhead[R]{\thesisheaderfont \thesisheaderright}%
   \fancyfoot[C]{\thesisheaderfont \thepage}%
   \renewcommand{\headrulewidth}{0.4pt}%
-  \renewcommand{\footrulewidth}{0pt}}
+  \renewcommand{\footrulewidth}{0pt}%
+}
 \newcommand{\thesiscaptiontextfont}{\songti\thesisfixedleadingfont{10.5bp}{20bp}}
 \DeclareCaptionFont{thesiscaptionfont}{\thesiscaptiontextfont}
 
@@ -137,7 +148,16 @@
 \renewcommand{\cftsubsecpagefont}{\cftsubsecfont}
 
 \pretocmd{\tableofcontents}{%
+  \begingroup
+  \ctexset{
+    chapter = {
+      format = \centering\thesistoctitlefont
+    }
+  }
   \renewcommand{\contentsname}{目\texorpdfstring{\quad}{ }录}%
+}{}{}
+\apptocmd{\tableofcontents}{%
+  \endgroup
 }{}{}
 
 \raggedbottom
@@ -185,9 +205,12 @@
 
 \begin{document}
 
+% Avoid duplicate page destinations when \mainmatter resets page numbering.
 \hypersetup{pageanchor=false}
 \frontmatter
 \hypersetup{pageanchor=true}
+\input{chapters/cover}
+\clearpage
 \input{chapters/abstract_zh}
 \clearpage
 \input{chapters/abstract_en}
@@ -202,14 +225,17 @@
 
 \appendix
 \input{chapters/appendix}
-\input{chapters/declaration_placeholders}
 
-\clearpage
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\bibname}
 \begingroup
 \small
 \sloppy
 \bibliographystyle{gbt7714-numerical}
 \bibliography{refs}
 \endgroup
+% 当前模板默认不编入声明页；终稿如需恢复，可重新启用下行或改为拼接签字版 PDF。
+% \input{chapters/declaration_placeholders}
 
 \end{document}
