@@ -28,13 +28,39 @@
   \setCJKfamilyfont{zhfs}{simfang.ttf}
 \fi
 \IfFontExistsTF{msyh.ttc}{%
-  \setCJKsansfont{msyh.ttc}[BoldFont=msyhbd.ttc]
-  \setCJKfamilyfont{zhyahei}{msyh.ttc}[BoldFont=msyhbd.ttc]
-  \renewcommand{\thesisyaheifont}{\CJKfamily{zhyahei}}
+  \IfFontExistsTF{msyhbd.ttc}{%
+    \setCJKsansfont{msyh.ttc}[BoldFont=msyhbd.ttc]
+    \setCJKfamilyfont{zhyahei}{msyh.ttc}[BoldFont=msyhbd.ttc]
+    \renewcommand{\thesisyaheifont}{\CJKfamily{zhyahei}}
+  }{}%
 }{}%
-\IfFontExistsTF{times.ttf}{\setmainfont{times.ttf}[BoldFont=timesbd.ttf,ItalicFont=timesi.ttf,BoldItalicFont=timesbi.ttf]}{}%
-\IfFontExistsTF{arial.ttf}{\setsansfont{arial.ttf}[BoldFont=arialbd.ttf,ItalicFont=ariali.ttf,BoldItalicFont=arialbi.ttf]}{}%
-\IfFontExistsTF{cour.ttf}{\setmonofont{cour.ttf}[BoldFont=courbd.ttf,ItalicFont=couri.ttf,BoldItalicFont=courbi.ttf]}{}%
+\IfFontExistsTF{times.ttf}{%
+  \IfFontExistsTF{timesbd.ttf}{%
+    \IfFontExistsTF{timesi.ttf}{%
+      \IfFontExistsTF{timesbi.ttf}{%
+        \setmainfont{times.ttf}[BoldFont=timesbd.ttf,ItalicFont=timesi.ttf,BoldItalicFont=timesbi.ttf]
+      }{}%
+    }{}%
+  }{}%
+}{}%
+\IfFontExistsTF{arial.ttf}{%
+  \IfFontExistsTF{arialbd.ttf}{%
+    \IfFontExistsTF{ariali.ttf}{%
+      \IfFontExistsTF{arialbi.ttf}{%
+        \setsansfont{arial.ttf}[BoldFont=arialbd.ttf,ItalicFont=ariali.ttf,BoldItalicFont=arialbi.ttf]
+      }{}%
+    }{}%
+  }{}%
+}{}%
+\IfFontExistsTF{cour.ttf}{%
+  \IfFontExistsTF{courbd.ttf}{%
+    \IfFontExistsTF{couri.ttf}{%
+      \IfFontExistsTF{courbi.ttf}{%
+        \setmonofont{cour.ttf}[BoldFont=courbd.ttf,ItalicFont=couri.ttf,BoldItalicFont=courbi.ttf]
+      }{}%
+    }{}%
+  }{}%
+}{}%
 
 \usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.0cm,bindingoffset=0cm,head=14bp,headsep=7mm,foot=10.5mm]{geometry}
 \usepackage{fancyhdr}

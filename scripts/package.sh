@@ -16,20 +16,45 @@ rm -f "${OUTPUT_ZIP}"
 
 (
   cd "${REPO_ROOT}"
-  zip -qr "${OUTPUT_ZIP}" . \
-    -x ".git/*" \
-    -x "dist/*" \
-    -x "main.pdf" \
-    -x "*.aux" \
-    -x "*.bbl" \
-    -x "*.blg" \
-    -x "*.fdb_latexmk" \
-    -x "*.fls" \
-    -x "*.log" \
-    -x "*.out" \
-    -x "*.pdf" \
-    -x "*.toc" \
-    -x "*.xdv"
+  if git_root="$(git rev-parse --show-toplevel 2>/dev/null)" && [[ "${git_root}" == "${REPO_ROOT}" ]]; then
+    mapfile -d '' package_files < <(git ls-files -z)
+    if [[ "${#package_files[@]}" -eq 0 ]]; then
+      echo "error: no tracked files found to package" >&2
+      exit 1
+    fi
+    zip -q "${OUTPUT_ZIP}" "${package_files[@]}"
+  else
+    package_paths=(
+      ".gitignore"
+      ".latexmkrc"
+      "LICENSE"
+      "README.md"
+      "main.tex"
+      "refs.bib"
+      "thesis-tocloft-shim.sty"
+      "chapters"
+      "figures"
+      "scripts"
+    )
+    existing_package_paths=()
+    for package_path in "${package_paths[@]}"; do
+      if [[ -e "${package_path}" ]]; then
+        existing_package_paths+=("${package_path}")
+      fi
+    done
+    zip -qr "${OUTPUT_ZIP}" "${existing_package_paths[@]}" \
+      -x "main.pdf" \
+      -x "*.aux" \
+      -x "*.bbl" \
+      -x "*.blg" \
+      -x "*.fdb_latexmk" \
+      -x "*.fls" \
+      -x "*.log" \
+      -x "*.out" \
+      -x "*.pdf" \
+      -x "*.toc" \
+      -x "*.xdv"
+  fi
 )
 
 if [[ ! -f "${OUTPUT_ZIP}" ]]; then
