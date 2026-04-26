@@ -7,8 +7,26 @@ MAIN_TEX="${REPO_ROOT}/main.tex"
 PDF_PATH="${REPO_ROOT}/main.pdf"
 
 configure_thesis_font_dir() {
-  local font_dir="${SCU_THESIS_FONT_DIR:-${XDG_DATA_HOME:-${HOME}/.local/share}/fonts/scu-thesis-windows}"
-  if [[ -d "${font_dir}" ]]; then
+  local font_root="${XDG_DATA_HOME:-${HOME}/.local/share}"
+  local font_dir=""
+  local candidate
+  local candidates=()
+
+  if [[ -n "${SCU_THESIS_FONT_DIR:-}" ]]; then
+    candidates+=("${SCU_THESIS_FONT_DIR}")
+  else
+    candidates+=("${font_root}/fonts/scu-thesis-windows")
+    candidates+=("${font_root}/fonts/windows-compat")
+  fi
+
+  for candidate in "${candidates[@]}"; do
+    if [[ -d "${candidate}" ]]; then
+      font_dir="${candidate}"
+      break
+    fi
+  done
+
+  if [[ -n "${font_dir}" ]]; then
     export OSFONTDIR="${font_dir}${OSFONTDIR:+:${OSFONTDIR}}"
   fi
 }

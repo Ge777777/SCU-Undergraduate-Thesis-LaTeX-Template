@@ -37,7 +37,9 @@ latexmk -silent -xelatex -bibtex -interaction=nonstopmode -halt-on-error main.te
 
 ## 字体
 
-模板会优先尝试使用常见 Windows 中文字体文件，例如 `simsun.ttc`、`simhei.ttf`、`simkai.ttf`、`msyh.ttc` 和 Times New Roman 相关字体。如果这些字体不存在，`ctex` 会使用本机可用的回退字体。
+模板会优先尝试使用常见 Windows 中文字体文件，例如 `simsun.ttc`、`simhei.ttf`、`simkai.ttf`、`msyh.ttc` 和 Times New Roman 相关字体。默认会依次检查 `$HOME/.local/share/fonts/scu-thesis-windows` 和 `$HOME/.local/share/fonts/windows-compat`；如果这些字体不存在，`ctex` 会使用本机可用的回退字体。
+
+在 Ubuntu 等 Linux 环境中，系统通常不会自带宋体、黑体、楷体、微软雅黑、Times New Roman 等 Windows 字体。为了尽量贴近学校模板，请自行从已授权的 Windows 环境准备对应字体文件，并放入上述字体目录或通过 `SCU_THESIS_FONT_DIR` 指定。
 
 如需指定字体目录，可以设置：
 
