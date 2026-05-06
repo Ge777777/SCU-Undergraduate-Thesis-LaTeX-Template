@@ -10,3 +10,4 @@ main.toc
 main.xdv
 dist/
 .codex
+.worktrees/
